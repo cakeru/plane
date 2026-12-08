@@ -15,6 +15,8 @@ CALLBACKS = [
     ("google-callback", "plane.authentication.views.app.google.GoogleOAuthProvider"),
     ("gitea-callback", "plane.authentication.views.app.gitea.GiteaOAuthProvider"),
     ("space-gitea-callback", "plane.authentication.views.space.gitea.GiteaOAuthProvider"),
+    ("keycloak-callback", "plane.authentication.views.app.keycloak.KeycloakOIDCProvider"),
+    ("space-keycloak-callback", "plane.authentication.views.space.keycloak.KeycloakOIDCProvider"),
 ]
 
 
@@ -98,7 +100,7 @@ class TestOAuthCallbackState:
         provider.assert_not_called()
 
 
-APP_CALLBACKS = ["github-callback", "gitlab-callback", "google-callback", "gitea-callback"]
+APP_CALLBACKS = ["github-callback", "gitlab-callback", "google-callback", "gitea-callback", "keycloak-callback"]
 
 
 @pytest.mark.contract

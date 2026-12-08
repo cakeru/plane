@@ -15,6 +15,7 @@ import githubLightLogo from "@/app/assets/logos/github-black.png?url";
 import githubDarkLogo from "@/app/assets/logos/github-dark.svg?url";
 import gitlabLogo from "@/app/assets/logos/gitlab-logo.svg?url";
 import googleLogo from "@/app/assets/logos/google-logo.svg?url";
+import keycloakLogo from "@/app/assets/logos/keycloak-logo.svg?url";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 
@@ -33,7 +34,8 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
       (config?.is_google_enabled ||
         config?.is_github_enabled ||
         config?.is_gitlab_enabled ||
-        config?.is_gitea_enabled)) ||
+        config?.is_gitea_enabled ||
+        config?.is_keycloak_enabled)) ||
     false;
   const oAuthOptions: TOAuthOption[] = [
     {
@@ -78,6 +80,17 @@ export const useCoreOAuthConfig = (oauthActionText: string): TOAuthConfigs => {
         window.location.assign(`${API_BASE_URL}/auth/gitea/${next_path ? `?next_path=${next_path}` : ``}`);
       },
       enabled: config?.is_gitea_enabled,
+    },
+    {
+      id: "keycloak",
+      text: `${oauthActionText} with Keycloak`,
+      icon: <img src={keycloakLogo} height={18} width={18} alt="Keycloak Logo" />,
+      onClick: () => {
+        window.location.assign(
+          `${API_BASE_URL}/auth/spaces/keycloak/${next_path ? `?next_path=${encodeURIComponent(next_path)}` : ``}`
+        );
+      },
+      enabled: config?.is_keycloak_enabled,
     },
   ];
 
